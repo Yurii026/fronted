@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои увлечения | Персональный сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">Персональный сайт</div>
+        <h1>Мои хобби и увлечения</h1>
+        <button type="button" id="theme-toggle-btn" class="theme-btn">Тёмная тема</button>
+    </header>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">☰ Меню</label>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html" class="active-link">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Чем я занимаюсь в свободное время</h2>
+            <p>Список моих основных <span class="highlight">увлечений</span>:</p>
+            <ol>
+                <li>Компьютерные игры</li>
+                <li>Езда на велосипеде</li>
+                <li>Программирование</li>
+            </ol>
+
+            <div class="cards-grid">
+                <article>
+                    <h3>Компьютерные игры</h3>
+                    <p>Компьютерные игры развивают логику и реакцию. Это может помогать в учебе</p>
+                </article>
+
+                <article>
+                    <h3>Езда на велосипеде</h3>
+                    <p>Велопрогулки на свежем воздухе помогают разгрузить мозг после длительных сессий написания кода за компьютером.</p>
+                </article>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <caption>Рейтинг моих увлечений</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Название</th>
+                            <th scope="col">Описание</th>
+                            <th scope="col">Оценка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Компьютерные игры</td>
+                            <td>Развивают логику, стратегическое мышление и реакцию</td>
+                            <td>9 / 10</td>
+                        </tr>
+                        <tr>
+                            <td>Езда на велосипеде</td>
+                            <td>Велопрогулки на свежем воздухе для отдыха после кода</td>
+                            <td>10 / 10</td>
+                        </tr>
+                        <tr>
+                            <td>Программирование</td>
+                            <td>Изучение современных технологий и разработка сайтов</td>
+                            <td>10 / 10</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Всего увлечений в таблице:</td>
+                            <td>3</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Галерея и интерактивный слайдер</h2>
+            <div class="gallery-box">
+                <div class="gallery-main-wrap">
+                    <button type="button" id="slider-prev" class="btn-submit btn-sm">◀ Вперёд / Назад</button>
+                    <img id="gallery-main-img" src="NCFU.jpg" alt="Северо-Кавказский федеральный университет">
+                    <button type="button" id="slider-next" class="btn-submit btn-sm">Вперёд ▶</button>
+                </div>
+                <p id="gallery-caption" style="text-align: center; font-weight: 600; margin: 0;">Северо-Кавказский федеральный университет</p>
+                <div class="gallery-thumbs">
+                    <img src="NCFU.jpg" alt="Миниатюра 1" class="gallery-thumb active-thumb">
+                    <img src="group.jpg" alt="Миниатюра 2" class="gallery-thumb">
+                    <img src="friend.jpg" alt="Миниатюра 3" class="gallery-thumb">
+                    <img src="Me.jpg" alt="Миниатюра 4" class="gallery-thumb">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Список задач и целей (To-Do с сохранением в localStorage)</h2>
+            <div class="todo-controls">
+                <input type="text" id="todo-input" placeholder="Введите новую задачу...">
+                <button type="button" id="todo-add-btn" class="btn-submit">Добавить</button>
+            </div>
+            <ul id="todo-list" class="todo-list"></ul>
+        </section>
+
+        <section>
+            <h2>Интерактивная карта маршрутов</h2>
+            <p id="map-coords" style="margin-bottom: 0.4rem;">Кликните по любой точке области карты, чтобы поставить метку и узнать координаты.</p>
+            <div id="interactive-map" class="interactive-map">
+                <div id="map-marker" class="map-marker hidden-block"></div>
+                <span class="map-label">Интерактивная область (кликните для установки метки)</span>
+            </div>
+        </section>
+    </main>
+
+    <aside>
+        <h4>Интересный факт</h4>
+        <p>
+            Знаете ли вы, что регулярные аэробные нагрузки (такие как велоспорт) улучшают когнитивные функции мозга 
+            и память на <span class="important">15–20%</span>?
+        </p>
+    </aside>
+
+    <footer>
+        <p>© 2026 Интересы и увлечения.</p>
+        <div id="live-clock"></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
