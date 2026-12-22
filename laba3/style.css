@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Лабораторная работа № 3. Основы CSS. Селекторы и стилизация текста
+   Уровень: Повышенный (Оценка «Отлично»)
+   ========================================================================== */
+
+/* Подключение шрифтов Google Fonts (разные гарнитуры для заголовков и текста) */
+@import url('https://googleapis.com');
+
+/* 1. CSS-переменные (Custom Properties) для единой цветовой схемы сайта */
+:root {
+    --bg-body: #f4f6f9;
+    --bg-header: #1e293b;
+    --bg-nav: #0f172a;
+    --bg-main: #ffffff;
+    --bg-section: #f8fafc;
+    --bg-article: #ffffff;
+    --bg-aside: #eef2ff;
+    --bg-footer: #1e293b;
+
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-active: #1e40af;
+    --color-visited: #6d28d9;
+
+    --color-text: #2d3748;
+    --color-text-light: #f8fafc;
+    --color-muted: #64748b;
+
+    --color-important: #dc2626;
+    --bg-highlight: #fef08a;
+
+    --border-light: #cbd5e1;
+    --border-accent: #3b82f6;
+}
+
+/* 2. Базовый размер шрифта корневого элемента для масштабирования через rem */
+html {
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* 3. Глобальные стили документа */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--bg-body);
+    line-height: 1.5;
+}
+
+/* 4. Семантические блоки (уникальный фон, отступы и границы для каждого блока) */
+header {
+    background-color: var(--bg-header);
+    color: var(--color-text-light);
+    padding: 1.5rem 2rem;
+    border-bottom: 4px solid var(--border-accent);
+    text-align: center;
+}
+
+nav {
+    background-color: var(--bg-nav);
+    padding: 0.75rem 2rem;
+    border-bottom: 2px solid var(--border-light);
+}
+
+main {
+    max-width: 1000px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+}
+
+section {
+    background-color: var(--bg-section);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 6px;
+}
+
+article {
+    background-color: var(--bg-article);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+aside {
+    background-color: var(--bg-aside);
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    border: 1px dashed var(--color-primary);
+    border-radius: 6px;
+}
+
+footer {
+    background-color: var(--bg-footer);
+    color: var(--color-text-light);
+    padding: 1.25rem 2rem;
+    margin-top: 2rem;
+    border-top: 4px solid var(--border-accent);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* 5. Идентификатор для уникального элемента (логотип/название сайта в шапке) */
+#logo {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 0.75rem;
+    border: 2px solid #60a5fa;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 6. Групповой и индивидуальные селекторы заголовков (h1–h6) */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #1e3a8a;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 0.35rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    color: #0f766e;
+}
+
+h4 {
+    font-size: 1.1rem;
+    color: #4338ca;
+}
+
+h5 {
+    font-size: 1rem;
+    color: #6d28d9;
+}
+
+h6 {
+    font-size: 0.9rem;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+/* 7. Стилизация абзацев (выравнивание по ширине и межстрочный интервал 1.5) */
+p {
+    text-align: justify;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+footer p {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* 8. Стилизация списков (изменение маркеров для ul) */
+ul {
+    list-style-type: square;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+/* 9. Стилизация навигационного меню (горизонтальное расположение пунктов) */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 0.4rem;
+}
+
+nav ul li a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-radius: 4px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+nav ul li a:visited {
+    color: #e2e8f0;
+}
+
+nav ul li a:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+nav ul li a:active {
+    background-color: var(--color-primary-active);
+}
+
+/* Активный пункт меню текущей страницы */
+nav ul li a.active-link {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 10. Стилизация обычных ссылок с псевдоклассами :visited, :hover, :active */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:visited {
+    color: var(--color-visited);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+a:active {
+    color: var(--color-primary-active);
+}
+
+/* 11. Акцентные классы для выделения отдельных элементов */
+.important {
+    color: var(--color-important);
+    font-weight: 700;
+}
+
+.highlight {
+    background-color: var(--bg-highlight);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+}
+
+/* 12. Стилизация цитат (blockquote) */
+blockquote {
+    font-style: italic;
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    background-color: #f1f5f9;
+    border-left: 5px solid var(--color-primary);
+    border-top: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 0 6px 6px 0;
+    color: #1e293b;
+}
+
+/* 13. Аккуратное отображение изображений */
+img {
+    max-width: 260px;
+    height: auto;
+    display: block;
+    margin: 0.75rem 0;
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+}
