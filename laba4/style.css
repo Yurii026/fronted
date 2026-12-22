@@ -1,0 +1,357 @@
+@import url('https://googleapis.com');
+
+:root {
+    --bg-body: #f4f6f9;
+    --bg-header: #1e293b;
+    --bg-nav: #0f172a;
+    --bg-main: #ffffff;
+    --bg-section: #f8fafc;
+    --bg-article: #ffffff;
+    --bg-aside: #eef2ff;
+    --bg-footer: #1e293b;
+
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-active: #1e40af;
+    --color-visited: #6d28d9;
+
+    --color-text: #2d3748;
+    --color-text-light: #f8fafc;
+    --color-important: #dc2626;
+    --bg-highlight: #fef08a;
+
+    --border-light: #cbd5e1;
+    --border-accent: #3b82f6;
+}
+
+html {
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* Полноценный Grid-каркас страницы (только ваши исходные теги) */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--bg-body);
+    line-height: 1.5;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "nav    nav"
+        "main   aside"
+        "footer footer";
+    gap: 1.25rem;
+    min-height: 100vh;
+}
+
+/* Если на странице нет <aside> (например, group.html), main занимает всю ширину */
+body:not(:has(aside)) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+}
+
+body:not(:has(aside)) main {
+    margin: 0 1.5rem;
+}
+
+header {
+    grid-area: header;
+    background-color: var(--bg-header);
+    color: var(--color-text-light);
+    padding: 1.5rem 2rem;
+    border-bottom: 4px solid var(--border-accent);
+    text-align: center;
+}
+
+nav {
+    grid-area: nav;
+    background-color: var(--bg-nav);
+    padding: 0.75rem 2rem;
+    border-bottom: 2px solid var(--border-light);
+}
+
+main {
+    grid-area: main;
+    margin: 0 0 0 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+}
+
+aside {
+    grid-area: aside;
+    margin: 0 1.5rem 0 0;
+    background-color: var(--bg-aside);
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--color-primary);
+    border-radius: 6px;
+    align-self: start;
+}
+
+footer {
+    grid-area: footer;
+    background-color: var(--bg-footer);
+    color: var(--color-text-light);
+    padding: 1.25rem 2rem;
+    margin-top: 0.5rem;
+    border-top: 4px solid var(--border-accent);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+section {
+    background-color: var(--bg-section);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 6px;
+}
+
+section:last-child {
+    margin-bottom: 0;
+}
+
+article {
+    background-color: var(--bg-article);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+/* Горизонтальное меню на Flexbox */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 0.5rem 1rem;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-radius: 4px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+nav ul li a:visited { color: #e2e8f0; }
+nav ul li a:hover { background-color: var(--color-primary); color: #ffffff; text-decoration: underline; }
+nav ul li a:active { background-color: var(--color-primary-active); }
+
+nav ul li a.active-link {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Ряд блоков на главной странице (Flexbox) */
+.flex-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.flex-sections > section {
+    flex: 1 1 320px;
+    margin-bottom: 0;
+}
+
+/* Двухколоночная структура «фото + текст» на странице «Обо мне» (Grid) */
+.about-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.about-grid img {
+    margin: 0;
+    width: 100%;
+    max-width: 220px;
+}
+
+/* Карточки друзей на Flexbox с переносом (flex-wrap) */
+.friends-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.friends-flex > article {
+    flex: 1 1 200px;
+    margin-bottom: 0;
+}
+
+/* Адаптивная сетка карточек (Grid auto-fit + minmax) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.cards-grid > article,
+.cards-grid > li {
+    background-color: var(--bg-article);
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 0;
+    list-style-type: none;
+}
+
+ul.cards-grid {
+    padding-left: 0;
+}
+
+/* Типографика и базовые стили */
+#logo {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 0.75rem;
+    border: 2px solid #60a5fa;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+}
+
+h1 { font-size: 2rem; color: #ffffff; }
+h2 { font-size: 1.5rem; color: #1e3a8a; border-bottom: 2px solid #dbeafe; padding-bottom: 0.35rem; }
+h3 { font-size: 1.25rem; color: #0f766e; }
+h4 { font-size: 1.1rem; color: #4338ca; }
+h5 { font-size: 1rem; color: #6d28d9; }
+h6 { font-size: 0.9rem; color: #475569; text-transform: uppercase; }
+
+p {
+    text-align: justify;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+footer p {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+ul {
+    list-style-type: square;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:visited { color: var(--color-visited); }
+a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+a:active { color: var(--color-primary-active); }
+
+.important { color: var(--color-important); font-weight: 700; }
+.highlight { background-color: var(--bg-highlight); padding: 0.1rem 0.35rem; border-radius: 3px; }
+
+blockquote {
+    font-style: italic;
+    margin: 0.75rem 0;
+    padding: 0.85rem 1rem;
+    background-color: #f1f5f9;
+    border-left: 5px solid var(--color-primary);
+    border-top: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 0 6px 6px 0;
+    color: #1e293b;
+}
+
+img {
+    max-width: 100%;
+    width: 240px;
+    height: auto;
+    display: block;
+    margin: 0.75rem 0;
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+}
+
+/* Адаптивность (медиазапросы) */
+@media (max-width: 850px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "aside"
+            "footer";
+        gap: 1rem;
+    }
+
+    main,
+    aside,
+    body:not(:has(aside)) main {
+        margin: 0 0.75rem;
+    }
+}
+
+@media (max-width: 680px) {
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav ul li a {
+        text-align: center;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
