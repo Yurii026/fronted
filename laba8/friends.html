@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои друзья | Персональный сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">Персональный сайт</div>
+        <h1>Мои друзья</h1>
+        <button type="button" id="theme-toggle-btn" class="theme-btn">Тёмная тема</button>
+    </header>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">☰ Меню</label>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html" class="active-link">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Лучшие друзья и единомышленники</h2>
+            <p>
+                Здесь представлены люди, с которыми мы <span class="highlight">вместе учимся</span>, 
+                пишем код и проводим свободное время.
+            </p>
+            <img src="friend.jpg" alt="Совместное фото">
+
+            <ul id="friends-list">
+                <li><span class="important">Иван Попков</span></li>
+                <li><span class="important">Максим Кучеров</span></li>
+                <li><span class="important">Роман Стрелков</span></li>
+            </ul>
+
+            <div style="margin-bottom: 1rem;">
+                <button type="button" id="open-add-friend-btn" class="btn-submit btn-sm">Добавить друга</button>
+                <div id="add-friend-box" class="hidden-block" style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <input type="text" id="new-friend-name" placeholder="Имя и фамилия друга" style="max-width: 240px;">
+                    <input type="text" id="new-friend-desc" placeholder="Краткое описание" style="max-width: 260px;">
+                    <button type="button" id="confirm-add-friend-btn" class="btn-submit btn-sm">Подтвердить</button>
+                </div>
+            </div>
+
+            <div id="friends-cards-container" class="friends-flex">
+                <article>
+                    <h3>Иван Попков</h3>
+                    <img src="Vanya.jpg" alt="Фотография Ивана">
+                    <p>Крутой человек.</p>
+                </article>
+
+                <article>
+                    <h3>Максим Кучеров</h3>
+                    <img src="Maks.jpg" alt="Фотография Максима">
+                    <p>Любит математический анализ.</p>
+                </article>
+
+                <article>
+                    <h3>Роман Стрелков</h3>
+                    <img src="Roma.jpg" alt="Фотография Романа">
+                    <p>Гений.</p>
+                </article>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <caption>Контакты друзей</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Имя</th>
+                            <th scope="col">Телефон</th>
+                            <th scope="col">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Иван Попков</td>
+                            <td>+7 (918) 111-22-33</td>
+                            <td>i.popkov@mail.ru</td>
+                        </tr>
+                        <tr>
+                            <td>Максим Кучеров</td>
+                            <td>+7 (918) 222-33-44</td>
+                            <td>m.kucherov@mail.ru</td>
+                        </tr>
+                        <tr>
+                            <td>Роман Стрелков</td>
+                            <td>+7 (918) 333-44-55</td>
+                            <td>r.strelkov@mail.ru</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Всего контактов в списке:</td>
+                            <td>3</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside>
+        <h4>О друзьях</h4>
+        <p>
+            Мои одногруппники и товарищи по учёбе.
+        </p>
+    </aside>
+
+    <footer>
+        <p>© 2026 Юрий Ташулин. Контактный email: y.tashulin@mail.ru</p>
+        <div id="live-clock"></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
