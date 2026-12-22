@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя учебная группа | Персональный сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">Персональный сайт</div>
+        <h1>Наша учебная группа</h1>
+    </header>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">☰ Меню</label>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html" class="active-link">Группа</a></li>
+            <li><a href="sps.html">СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Информация о студенческом коллективе</h2>
+            <article>
+                <h3>Официальные данные</h3>
+                <p>
+                    Мы обучаемся по направлению <span class="highlight">«Программная инженерия»</span>. 
+                    Наша группа дружная, сплоченная и всегда готовая прийти на помощь друг другу.
+                </p>
+                <img src="group.jpg" alt="фотография группы">
+            </article>
+
+            <article>
+                <h3>Расписание занятий группы ПИЖ-б-о-26-1</h3>
+                <div class="table-controls">
+                    <label for="day-filter">Фильтр по дню недели:</label>
+                    <select id="day-filter" name="day_filter" style="max-width: 260px;">
+                        <option value="all" selected>Все дни недели</option>
+                        <option value="mon">Понедельник, 21 декабря</option>
+                        <option value="tue">Вторник, 22 декабря</option>
+                        <option value="wed">Среда, 23 декабря</option>
+                        <option value="thu">Четверг, 24 декабря</option>
+                        <option value="fri">Пятница, 25 декабря</option>
+                        <option value="sat">Суббота, 26 декабря</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <caption>Расписание занятий на неделю (21 – 26 декабря)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">День</th>
+                                <th scope="col">Время</th>
+                                <th scope="col">Предмет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" rowspan="2">Понедельник, 21 декабря</th>
+                                <td>5 пара</td>
+                                <td>Введение в программирование и алгоритмы (Лабораторная работа, ауд. 9-314, к.т.н. Николаев Е.И.)</td>
+                            </tr>
+                            <tr>
+                                <td>6 пара</td>
+                                <td>Информационные технологии и программирование (Лабораторная работа, ауд. 9-314, к.ф.-м.н. Новикова Е.Н.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" rowspan="4">Вторник, 22 декабря</th>
+                                <td>1 пара</td>
+                                <td>Физическая культура и спорт (Практическое занятие, ауд. 9-302, Гладкий К.И.)</td>
+                            </tr>
+                            <tr>
+                                <td>2 пара</td>
+                                <td>Алгебра (Практическое занятие, ауд. 22-117, к.п.н. Даржания А.Д.)</td>
+                            </tr>
+                            <tr>
+                                <td>3 пара</td>
+                                <td>Введение в математический анализ (Лекция, ауд. 9-102, к.ф.-м.н. Тимофеева Е.Ф.)</td>
+                            </tr>
+                            <tr>
+                                <td>4 пара</td>
+                                <td>История России (Лекция, ауд. 9-2А, д.и.н. Любушкина Е.Ю.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" rowspan="2">Среда, 23 декабря</th>
+                                <td>5 пара</td>
+                                <td>Введение во frontend разработку (Лабораторная работа, ауд. 9-326, к.ф.-м.н. Новикова Е.Н.)</td>
+                            </tr>
+                            <tr>
+                                <td>6 пара</td>
+                                <td>История России (Практическое занятие, ауд. 9-519А, Овсепян А.С.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" rowspan="3">Четверг, 24 декабря</th>
+                                <td>1 пара</td>
+                                <td>Английский язык (Практическое занятие, ауд. 9-509А, к.фил.н. Цыбулевская А.В.)</td>
+                            </tr>
+                            <tr>
+                                <td>2 пара</td>
+                                <td>Английский язык (Практическое занятие, ауд. 9-509А, к.фил.н. Цыбулевская А.В.)</td>
+                            </tr>
+                            <tr>
+                                <td>3 пара</td>
+                                <td>Введение в математический анализ (Лабораторная работа, ауд. 9-428А, Давиденко Е.В.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" rowspan="2">Пятница, 25 декабря</th>
+                                <td>6 пара</td>
+                                <td>Введение в DevOps (Лекция, ВКС, Бобылев Д.М.)</td>
+                            </tr>
+                            <tr>
+                                <td>7 пара</td>
+                                <td>Введение в DevOps (Лекция, ВКС, Бобылев Д.М.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Суббота, 26 декабря</th>
+                                <td>5 пара</td>
+                                <td>Проектная деятельность (Практическое занятие, ВКС, Пирогов П.И.)</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2">Всего учебных пар в расписании:</td>
+                                <td>14</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2>Регистрация студента группы</h2>
+            <form action="#" method="post" enctype="multipart/form-data" class="styled-form">
+                <fieldset>
+                    <legend>Личные данные</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-name">Имя:</label>
+                            <input type="text" id="reg-name" name="first_name" pattern="[А-Яа-яЁёA-Za-z]{2,}" title="Только буквы, не менее 2 символов" placeholder="Юрий" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-surname">Фамилия:</label>
+                            <input type="text" id="reg-surname" name="last_name" pattern="[А-Яа-яЁёA-Za-z]{2,}" title="Только буквы, не менее 2 символов" placeholder="Ташулин" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-birth">Дата рождения:</label>
+                            <input type="date" id="reg-birth" name="birth_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-country">Страна:</label>
+                            <select id="reg-country" name="country" required>
+                                <option value="ru" selected>Россия</option>
+                                <option value="by">Беларусь</option>
+                                <option value="kz">Казахстан</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Пол:</label>
+                        <div class="inline-options">
+                            <label class="check-label" for="gender-m">
+                                <input type="radio" id="gender-m" name="gender" value="male" checked required>
+                                Мужской
+                            </label>
+                            <label class="check-label" for="gender-f">
+                                <input type="radio" id="gender-f" name="gender" value="female">
+                                Женский
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Учётная запись и профиль</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-pass">Пароль:</label>
+                            <input type="password" id="reg-pass" name="password" minlength="6" placeholder="Минимум 6 символов" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-pass-confirm">Подтверждение пароля:</label>
+                            <input type="password" id="reg-pass-confirm" name="password_confirm" minlength="6" placeholder="Повторите пароль" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-photo">Загрузка фото:</label>
+                        <input type="file" id="reg-photo" name="photo" accept="image/*">
+                    </div>
+
+                    <label class="check-label" for="reg-agree">
+                        <input type="checkbox" id="reg-agree" name="agreement" required>
+                        Я принимаю условия пользовательского соглашения
+                    </label>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                    <button type="reset" class="btn-reset">Сбросить</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Учебная группа ПИЖ.</p>
+    </footer>
+</body>
+</html>

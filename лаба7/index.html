@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница | Персональный сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">Персональный сайт | Ташулин Ю.В.</div>
+        <h1>Добро пожаловать на мой персональный сайт!</h1>
+    </header>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">☰ Меню</label>
+        <ul>
+            <li><a href="index.html" class="active-link">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="flex-sections">
+            <section>
+                <h2>О проекте</h2>
+                <p>
+                    Этот сайт создан в рамках изучения <span class="highlight">frontend-разработки</span> 
+                    студентом группы <span class="important">ПИЖ-б-о-26-1</span>. Здесь вы можете найти информацию 
+                    обо мне, моих друзьях, увлечениях, учебной группе и сквозном проекте специализации от якорного партнёра — 
+                    <strong>РТК ИТ</strong>.
+                </p>
+                <img src="NCFU.jpg" alt="Логотип СКФУ">
+                <h3>Основные разделы ресурса</h3>
+                <ul>
+                    <li>Главная — общая информация и новости проекта</li>
+                    <li>Обо мне — биография и профессиональные навыки</li>
+                    <li>Друзья — команда единомышленников</li>
+                    <li>Увлечения — хобби и интересы вне учёбы</li>
+                    <li>Группа — сведения об учебной группе ПИЖ-б-о-26-1</li>
+                    <li>СПС — сквозной проект специализации по направлению РТК ИТ</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Последние новости</h2>
+                <article>
+                    <h3>Запуск и стилизация персонального сайта</h3>
+                    <p>
+                        Сегодня состоялся официальный запуск обновлённой версии веб-ресурса! 
+                        Структура полностью переведена на современную семантическую разметку HTML5, 
+                        а оформление выполнено через единый внешний файл <span class="highlight">style.css</span>. 
+                        Вы можете подробнее узнать обо мне на <a href="about.html">соответствующей странице</a>.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Подписка на новости</h3>
+                    <form action="#" method="post" class="styled-form">
+                        <div class="form-group">
+                            <label for="sub-email">Ваш Email:</label>
+                            <input type="email" id="sub-email" name="sub_email" placeholder="student@ncfu.ru" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">Подписаться</button>
+                        </div>
+                    </form>
+                </article>
+            </section>
+        </div>
+
+        <section>
+            <h2>Обратная связь</h2>
+            <form action="#" method="post" class="styled-form">
+                <fieldset>
+                    <legend>Отправить сообщение автору</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fb-name">Имя:</label>
+                            <input type="text" id="fb-name" name="fb_name" minlength="2" placeholder="Введите ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-email">Email:</label>
+                            <input type="email" id="fb-email" name="fb_email" placeholder="example@mail.ru" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fb-subject">Тема сообщения:</label>
+                        <input type="text" id="fb-subject" name="fb_subject" placeholder="Укажите тему" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fb-message">Текст сообщения:</label>
+                        <textarea id="fb-message" name="fb_message" rows="4" minlength="10" placeholder="Введите текст сообщения..." required></textarea>
+                    </div>
+                    <label class="check-label" for="fb-agree">
+                        <input type="checkbox" id="fb-agree" name="fb_agree" required>
+                        Согласен на обработку персональных данных
+                    </label>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Отправить</button>
+                        <button type="reset" class="btn-reset">Очистить</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <aside>
+        <h4>Справка по проекту</h4>
+        <p>
+            Сайт разработан в рамках лабораторных работ по дисциплине «Frontend-разработка» (СКФУ, 2026 год).
+        </p>
+    </aside>
+
+    <footer>
+        <p>© 2026 Все права защищены. Разработано в учебных целях.</p>
+    </footer>
+</body>
+</html>
